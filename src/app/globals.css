@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #faf7f4;
+  --color-surface: #ffffff;
+  --color-ink: #2b2622;
+  --color-muted: #8d8378;
+  --color-line: #ece4dd;
+  --color-brand: #e8744a;
+  --color-brand-dark: #c95a33;
+  --color-brand-soft: #fdece4;
+  --color-pink: #ec4899;
+  --color-pink-soft: #fdeef5;
+  --shell-max: 30rem; /* 480px mobile-first frame */
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-brand: var(--color-brand);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-soft: var(--color-brand-soft);
+  --color-pink: var(--color-pink);
+  --color-pink-soft: var(--color-pink-soft);
+  --font-sans: var(--font-noto-sans-kr);
+}
+
+html,
+body {
+  background: #efe7df;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile-first app shell: a phone-width frame centered on larger screens */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--shell-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-line), 0 24px 60px -20px rgba(43, 38, 34, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px));
+}
+
+/* MapLibre map — 팝업 스타일 */
+.maplibregl-popup-content {
+  min-width: 190px;
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 6px 20px -8px rgba(43, 38, 34, 0.4);
+}
+.maplibregl-popup-close-button {
+  right: 6px;
+  top: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 20px;
+}
+.maplibregl-popup-close-button:hover {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+.maplibregl-popup-tip {
+  border-top-color: #fff !important;
+}

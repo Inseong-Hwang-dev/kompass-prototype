@@ -1,0 +1,39 @@
+name: Build business data
+
+# 마스터 Google Sheet → 검증·지오코딩 → src/data/businesses.generated.json → PR
+# SHEET_CSV_URL 시크릿 = 시트 "웹에 게시"의 CSV URL
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * 0" # 매주 일요일 18:00 UTC
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build businesses.generated.json
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: node scripts/build-data.mjs
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: data/refresh
+          title: "data: refresh businesses from Google Sheet"
+          commit-message: "data: refresh businesses.generated.json from master sheet"
+          body: |
+            마스터 Google Sheet에서 자동 갱신된 업장 데이터입니다.
+            검증(필수 필드·카테고리·중복)을 통과한 결과만 포함됩니다.
+          labels: data
